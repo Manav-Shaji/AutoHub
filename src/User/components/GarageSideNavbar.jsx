@@ -1,29 +1,16 @@
-import { NavLink } from "react-router-dom";
+import { CalendarCheck, Heart, House, LayoutDashboard, List } from "lucide-react";
+import DashboardSidebar from "../../components/DashboardSidebar.jsx";
 
 function GarageSideNavbar() {
   const links = [
-    { to: "/garage/dashboard", label: "My garage" },
-    { to: "/favourites", label: "Favourites" },
-    { to: "/compare", label: "Compare" },
-    { to: "/profile", label: "Profile" },
+    { to: "/garage/dashboard", label: "My garage", icon: LayoutDashboard },
+    { to: "/garage/enquiries", label: "My requests", icon: CalendarCheck },
+    { to: "/favourites", label: "Favourites", icon: Heart },
+    { to: "/compare", label: "Compare", icon: List },
+    { to: "/", label: "Browse cars", icon: House },
   ];
 
-  return (
-    <aside className="admin-sidebar border-end flex-shrink-0 p-3">
-      <nav className="nav flex-column gap-2" aria-label="Garage navigation">
-        {links.map(({ to, label }) => (
-          <NavLink
-            key={to}
-            to={to}
-            className={({ isActive }) =>
-              `admin-sidebar-link nav-link${isActive ? " active fw-semibold" : ""}`
-            }>
-            {label}
-          </NavLink>
-        ))}
-      </nav>
-    </aside>
-  );
+  return <DashboardSidebar links={links} label="Garage navigation" navigationId="garage-sidebar-navigation" />;
 }
 
 export default GarageSideNavbar;

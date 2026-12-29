@@ -1,32 +1,20 @@
 import { useSelector } from "react-redux";
-import { NavLink } from "react-router-dom";
+import { CalendarCheck, Car, House, LayoutDashboard, UsersRound } from "lucide-react";
+import DashboardSidebar from "../../components/DashboardSidebar.jsx";
 
 function DealerSideNavbar() {
   const currentUser = useSelector((state) => state.user.currentUser);
   const links = [
-    { to: "/dashboard", label: "Dashboard" },
-    { to: "/cars/manage", label: "Car listings" },
+    { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+    { to: "/cars/manage", label: "Car listings", icon: Car },
+    { to: "/dashboard/my-requests", label: "My requests", icon: CalendarCheck },
     ...(currentUser?.role === "admin"
-      ? [{ to: "/admin/accounts", label: "Accounts" }]
+      ? [{ to: "/admin/accounts", label: "Accounts", icon: UsersRound }]
       : []),
+    { to: "/", label: "Browse cars", icon: House },
   ];
 
-  return (
-    <aside className="admin-sidebar border-end flex-shrink-0 p-3">
-      <nav className="nav flex-column gap-2" aria-label="Showroom navigation">
-        {links.map(({ to, label }) => (
-          <NavLink
-            key={to}
-            to={to}
-            className={({ isActive }) =>
-              `admin-sidebar-link nav-link${isActive ? " active fw-semibold" : ""}`
-            }>
-            {label}
-          </NavLink>
-        ))}
-      </nav>
-    </aside>
-  );
+  return <DashboardSidebar links={links} label="Showroom navigation" navigationId="dealer-sidebar-navigation" />;
 }
 
 export default DealerSideNavbar;

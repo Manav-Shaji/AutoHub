@@ -1,10 +1,15 @@
 import { Button, Card, Col, Container, Row } from "react-bootstrap";
+import { CalendarCheck, Heart, GitCompareArrows } from "lucide-react";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
+import { getMyEnquiries, isOpenEnquiry } from "../redux/enquiriesSlice.js";
 
 function GarageDashboard() {
   const currentUser = useSelector((state) => state.user.currentUser);
   const userKey = currentUser?.email || "guest";
+  const enquiries = useSelector((state) => state.enquiries);
+  const myEnquiries = getMyEnquiries(enquiries, currentUser);
+  const openEnquiries = myEnquiries.filter(isOpenEnquiry);
   const favourites = useSelector(
     (state) => state.user.favoritesByUser?.[userKey] || [],
   );
@@ -22,9 +27,21 @@ function GarageDashboard() {
 
         <Row className="g-3 mb-4">
           <Col xs={12} md={6}>
-            <Card className="h-100">
+            <Card className="h-100 auto-metric-card">
               <Card.Body>
-                <p className="text-body-secondary mb-1">Saved favourite cars</p>
+                <span className="auto-metric-icon"><CalendarCheck size={20} aria-hidden="true" /></span><p className="text-body-secondary mb-1">My test-drive requests</p>
+                <strong className="fs-3 d-block mb-1">{myEnquiries.length}</strong>
+                <p className="text-body-secondary">{openEnquiries.length} open</p>
+                <Button as={Link} to="/garage/enquiries" variant="outline-primary">
+                  View request details
+                </Button>
+              </Card.Body>
+            </Card>
+          </Col>
+          <Col xs={12} md={6}>
+            <Card className="h-100 auto-metric-card">
+              <Card.Body>
+                <span className="auto-metric-icon"><Heart size={20} aria-hidden="true" /></span><p className="text-body-secondary mb-1">Saved favourite cars</p>
                 <strong className="fs-3 d-block mb-3">
                   {favourites.length}
                 </strong>
@@ -35,9 +52,9 @@ function GarageDashboard() {
             </Card>
           </Col>
           <Col xs={12} md={6}>
-            <Card className="h-100">
+            <Card className="h-100 auto-metric-card">
               <Card.Body>
-                <p className="text-body-secondary mb-1">
+                <span className="auto-metric-icon"><GitCompareArrows size={20} aria-hidden="true" /></span><p className="text-body-secondary mb-1">
                   Cars queued for comparison
                 </p>
                 <strong className="fs-3 d-block mb-3">

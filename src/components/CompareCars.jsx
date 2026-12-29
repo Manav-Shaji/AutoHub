@@ -1,6 +1,8 @@
-import { Container, Table, Button, Alert } from "react-bootstrap";
+import { Container, Table, Button } from "react-bootstrap";
+import { GitCompareArrows, ArrowLeft } from "lucide-react";
+import { Link } from "react-router-dom";
+import { CarImage, ImageAttribution } from "./CarCard.jsx";
 
-import AppNavbar from "./Navbar";
 
 function CompareCars({ cars, compareIds, onRemove, onClear }) {
   const selectedCars = cars.filter((car) => compareIds.includes(car.id));
@@ -37,12 +39,11 @@ function CompareCars({ cars, compareIds, onRemove, onClear }) {
 
   return (
     <>
-      <AppNavbar />
 
-      <Container className="page-main">
+      <Container className="page-main auto-compare-page">
         <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
           <div>
-            <h2 className="fw-bold">Compare Cars</h2>
+            <p className="auto-form-kicker">SIDE BY SIDE</p><h1 className="fw-bold">Compare Cars</h1>
 
             <p className="text-muted mb-0">
               Comparing {selectedCars.length} of 3 cars
@@ -57,10 +58,12 @@ function CompareCars({ cars, compareIds, onRemove, onClear }) {
         </div>
 
         {selectedCars.length === 0 ? (
-          <Alert variant="info">
-            No cars selected for comparison. Add cars from the listings to
-            compare them.
-          </Alert>
+          <div className="empty-state text-center">
+            <span className="auto-empty-icon"><GitCompareArrows size={28} aria-hidden="true" /></span>
+            <h2 className="h4">No cars selected</h2>
+            <p className="text-body-secondary">Pick up to three vehicles from the listings and compare their specifications.</p>
+            <Button as={Link} to="/" variant="primary"><ArrowLeft size={16} aria-hidden="true" /> Browse cars</Button>
+          </div>
         ) : (
           <div className="table-responsive comparison-shell">
             <Table bordered hover className="align-middle">
@@ -70,7 +73,9 @@ function CompareCars({ cars, compareIds, onRemove, onClear }) {
 
                   {selectedCars.map((car) => (
                     <th key={car.id}>
-                      {car.make} {car.model}
+                      <Link className="auto-compare-photo" to={`/car/${car.id}`} aria-label={`View ${car.make} ${car.model} details`}><CarImage car={car} className="auto-compare-image" /></Link>
+                      <ImageAttribution credit={car.imageCredit} />
+                      <div className="auto-compare-name">{car.make} {car.model}</div>
                     </th>
                   ))}
                 </tr>

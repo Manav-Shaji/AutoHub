@@ -64,20 +64,25 @@ const userSlice = createSlice({
     },
     carFavoriteToggled(state, action) {
       const key = getUserKey(state);
+      const carId = action.payload;
       const favorites = state.favoritesByUser[key] || [];
-      state.favoritesByUser[key] = favorites.includes(action.payload)
-        ? favorites.filter((id) => id !== action.payload)
-        : [...favorites, action.payload];
+
+      // Clicking a saved car again removes it; otherwise add it.
+      if (favorites.includes(carId)) {
+        state.favoritesByUser[key] = favorites.filter((id) => id !== carId);
+      } else {
+        state.favoritesByUser[key] = [...favorites, carId];
+      }
     },
     carCompareToggled(state, action) {
       const key = getUserKey(state);
       const compareIds = state.compareByUser[key] || [];
-      if (compareIds.includes(action.payload)) {
-        state.compareByUser[key] = compareIds.filter(
-          (id) => id !== action.payload,
-        );
+      const carId = action.payload;
+
+      if (compareIds.includes(carId)) {
+        state.compareByUser[key] = compareIds.filter((id) => id !== carId);
       } else if (compareIds.length < 3) {
-        state.compareByUser[key] = [...compareIds, action.payload];
+        state.compareByUser[key] = [...compareIds, carId];
       }
     },
     carCompareRemoved(state, action) {

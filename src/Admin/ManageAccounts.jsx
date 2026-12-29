@@ -31,10 +31,10 @@ function ManageAccounts() {
       <Container>
         <header className="mb-4">
           <p className="section-eyebrow mb-1">Administration</p>
-          <h1 className="mb-0">AutoHub accounts</h1>
+          <h1 className="mb-1">AutoHub accounts</h1><p className="text-body-secondary mb-0">Manage roles and account access.</p>
         </header>
 
-        <div className="table-responsive">
+        <div className="table-responsive auto-dashboard-table auto-account-table">
           <Table bordered hover className="align-middle mb-0">
             <thead>
               <tr>
@@ -54,16 +54,25 @@ function ManageAccounts() {
               ) : (
                 accounts.map((account) => {
                   const status = account.status || "Active";
+                  const isAdmin = account.role === "admin";
+                  const accountName = account.name || account.fullName || "N/A";
+                  const avatarName = account.name || account.fullName || account.email || "?";
+                  const accountInitial = avatarName.charAt(0).toUpperCase();
                   const statusColor = STATUS_COLORS[status] || "warning";
                   return (
                     <tr key={account.email}>
-                      <td>{account.name || account.fullName || "N/A"}</td>
+                      <td>
+                        <div className="auto-account-person">
+                          <span className="auto-account-initial">{accountInitial}</span>
+                          <strong>{accountName}</strong>
+                        </div>
+                      </td>
                       <td>{account.email}</td>
                       <td>
                         <Form.Select
                           aria-label={`Role for ${account.email}`}
                           value={account.role || "user"}
-                          disabled={account.role === "admin"}
+                          disabled={isAdmin}
                           onChange={(event) =>
                             handleRoleChange(account.email, event.target.value)
                           }>
@@ -81,7 +90,7 @@ function ManageAccounts() {
                             type="switch"
                             id={`autohub-status-${account.email}`}
                             checked={status === "Active"}
-                            disabled={account.role === "admin"}
+                            disabled={isAdmin}
                             onChange={(event) =>
                               handleStatusChange(
                                 account.email,

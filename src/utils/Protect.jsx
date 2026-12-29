@@ -10,17 +10,18 @@ function Protect({ allowedRoles = ["admin", "seller"] }) {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
+  // Check the registered account as well as the current session.
+  const email = currentUser.email?.trim().toLowerCase();
   const registeredAccount = accounts.find(
-    (account) =>
-      account.email?.trim().toLowerCase() ===
-      currentUser.email?.trim().toLowerCase(),
+    (account) => account.email?.trim().toLowerCase() === email,
   );
 
   if (!registeredAccount || registeredAccount.status === "Inactive") {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
-  if (!allowedRoles.includes(registeredAccount.role || currentUser.role)) {
+  const role = registeredAccount.role || currentUser.role;
+  if (!allowedRoles.includes(role)) {
     return <Navigate to="/unauthorized" replace />;
   }
 

@@ -1,7 +1,7 @@
-import Navbar from "../../components/Navbar.jsx";
+import DashboardNavbar from "../../components/DashboardNavbar.jsx";
 
-function DealerNavbar(props) {
-  return <Navbar {...props} />;
+function DealerNavbar() {
+  return <DashboardNavbar profilePath="/dashboard/profile" />;
 }
 
 export default DealerNavbar;

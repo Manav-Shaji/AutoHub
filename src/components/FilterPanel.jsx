@@ -1,8 +1,11 @@
 import { Form, Row, Col } from "react-bootstrap";
+import { SlidersHorizontal } from "lucide-react";
 
-function FilterPanel({ filters, onFilterChange, cars, onReset }) {
+function FilterPanel({ filters, onFilterChange, cars, onReset, compact = false }) {
   const makes = [...new Set(cars.map((car) => car.make))];
   const bodyTypes = [...new Set(cars.map((car) => car.bodyType))];
+  const years = [...new Set(cars.map((car) => car.year))];
+  years.sort((firstYear, secondYear) => secondYear - firstYear);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -14,16 +17,16 @@ function FilterPanel({ filters, onFilterChange, cars, onReset }) {
   };
 
   return (
-    <section className="filter-panel" aria-labelledby="filter-heading">
+    <section className={compact ? "filter-panel auto-filter-sidebar" : "filter-panel"} aria-labelledby="filter-heading">
       <div className="filter-panel-header">
-        <h2 id="filter-heading">Filter cars</h2>
+        <h2 id="filter-heading"><SlidersHorizontal size={17} aria-hidden="true" /> Filter cars</h2>
         <button type="button" className="filter-reset" onClick={onReset}>Reset all</button>
       </div>
 
       <Row className="g-3">
-        <Col md={3}>
-          <Form.Label>Make</Form.Label>
-          <Form.Select name="make" value={filters.make} onChange={handleChange}>
+        <Col md={compact ? 12 : 3}>
+          <Form.Label htmlFor="filter-make">Make</Form.Label>
+          <Form.Select id="filter-make" name="make" value={filters.make} onChange={handleChange}>
             <option value="All">All Makes</option>
             {makes.map((make) => (
               <option key={make} value={make}>
@@ -33,10 +36,10 @@ function FilterPanel({ filters, onFilterChange, cars, onReset }) {
           </Form.Select>
         </Col>
 
-        <Col md={3}>
-          <Form.Label>Body Type</Form.Label>
+        <Col md={compact ? 12 : 3}>
+          <Form.Label htmlFor="filter-bodyType">Body Type</Form.Label>
           <Form.Select
-            name="bodyType"
+            id="filter-bodyType" name="bodyType"
             value={filters.bodyType}
             onChange={handleChange}>
             <option value="All">All Body Types</option>
@@ -48,10 +51,10 @@ function FilterPanel({ filters, onFilterChange, cars, onReset }) {
           </Form.Select>
         </Col>
 
-        <Col md={3}>
-          <Form.Label>Fuel Type</Form.Label>
+        <Col md={compact ? 12 : 3}>
+          <Form.Label htmlFor="filter-fuelType">Fuel Type</Form.Label>
           <Form.Select
-            name="fuelType"
+            id="filter-fuelType" name="fuelType"
             value={filters.fuelType}
             onChange={handleChange}>
             <option value="All">All Fuel Types</option>
@@ -61,10 +64,10 @@ function FilterPanel({ filters, onFilterChange, cars, onReset }) {
           </Form.Select>
         </Col>
 
-        <Col md={3}>
-          <Form.Label>Transmission</Form.Label>
+        <Col md={compact ? 12 : 3}>
+          <Form.Label htmlFor="filter-transmission">Transmission</Form.Label>
           <Form.Select
-            name="transmission"
+            id="filter-transmission" name="transmission"
             value={filters.transmission}
             onChange={handleChange}>
             <option value="All">All Transmissions</option>
@@ -73,38 +76,36 @@ function FilterPanel({ filters, onFilterChange, cars, onReset }) {
           </Form.Select>
         </Col>
 
-        <Col md={4}>
-          <Form.Label>Minimum Price (₹)</Form.Label>
+        <Col md={compact ? 12 : 4}>
+          <Form.Label htmlFor="filter-minPrice">Minimum Price (₹)</Form.Label>
           <Form.Control
             type="number"
-            name="minPrice"
+            id="filter-minPrice" name="minPrice"
             min="0"
             value={filters.minPrice}
             onChange={handleChange}
           />
         </Col>
 
-        <Col md={4}>
-          <Form.Label>Maximum Price (₹)</Form.Label>
+        <Col md={compact ? 12 : 4}>
+          <Form.Label htmlFor="filter-maxPrice">Maximum Price (₹)</Form.Label>
           <Form.Control
             type="number"
-            name="maxPrice"
+            id="filter-maxPrice" name="maxPrice"
             min="0"
             value={filters.maxPrice}
             onChange={handleChange}
           />
         </Col>
 
-        <Col md={4}>
-          <Form.Label>Minimum Year</Form.Label>
+        <Col md={compact ? 12 : 4}>
+          <Form.Label htmlFor="filter-minYear">Minimum Year</Form.Label>
           <Form.Select
-            name="minYear"
+            id="filter-minYear" name="minYear"
             value={filters.minYear}
             onChange={handleChange}>
             <option value="0">All Years</option>
-            {[...new Set(cars.map((car) => car.year))]
-              .sort((a, b) => b - a)
-              .map((year) => (
+            {years.map((year) => (
                 <option key={year} value={year}>
                   {year}
                 </option>
@@ -112,14 +113,14 @@ function FilterPanel({ filters, onFilterChange, cars, onReset }) {
           </Form.Select>
         </Col>
 
-        <Col md={6}>
-          <Form.Label>
+        <Col md={compact ? 12 : 6}>
+          <Form.Label htmlFor="filter-maxMileage">
             Maximum Mileage:{" "}
             {Number(filters.maxMileage).toLocaleString("en-IN")} km
           </Form.Label>
 
           <Form.Range
-            name="maxMileage"
+            id="filter-maxMileage" name="maxMileage"
             min="0"
             max="100000"
             step="1000"

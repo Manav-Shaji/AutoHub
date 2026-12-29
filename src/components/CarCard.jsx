@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Card, Button, Badge } from "react-bootstrap";
-import { Heart } from "lucide-react";
+import { CalendarDays, Fuel, Gauge, GitCompareArrows, Heart, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 
 export function CarImage({ car, className }) {
@@ -67,8 +67,10 @@ function CarCard({
   return (
     <Card className="h-100 shadow-sm car-card">
       <div className="car-image-wrap">
-        <CarImage car={car} className="car-image" />
-        {car.isAvailable && <span className="availability-badge">Available</span>}
+        <Link className="car-photo-link" to={`/car/${car.id}`} aria-label={`View ${car.make} ${car.model} details`}>
+          <CarImage car={car} className="car-image" />
+          {car.isAvailable && <span className="availability-badge">Available</span>}
+        </Link>
       </div>
       <ImageAttribution credit={car.imageCredit} />
 
@@ -89,23 +91,13 @@ function CarCard({
           ₹{car.price.toLocaleString("en-IN")}
         </p>
 
-        <p className="car-spec">
-          {car.year} · {car.mileage.toLocaleString("en-IN")} km
-          <br />
-          {car.fuelType} · {car.transmission}
-          <br />
-          {car.location}
-        </p>
+        <div className="car-spec auto-car-spec-grid">
+          <span><CalendarDays size={15} aria-hidden="true" /> {car.year}</span><span><Gauge size={15} aria-hidden="true" /> {car.mileage.toLocaleString("en-IN")} km</span>
+          <span><Fuel size={15} aria-hidden="true" /> {car.fuelType}</span><span><GitCompareArrows size={15} aria-hidden="true" /> {car.transmission}</span>
+          <span className="auto-car-location"><MapPin size={15} aria-hidden="true" /> {car.location}</span>
+        </div>
 
         <div className="card-actions">
-          <Button
-            as={Link}
-            to={`/car/${car.id}`}
-            variant="dark"
-            className="card-action-button">
-            View Details
-          </Button>
-
           <Button
             variant={isFavourite ? "danger" : "outline-danger"}
             className="card-action-button card-favourite"
@@ -118,15 +110,14 @@ function CarCard({
               aria-hidden="true"
             />
           </Button>
+          <Button
+            variant={isCompared ? "success" : "outline-primary"}
+            className="compare-button"
+            onClick={() => onToggleCompare(car.id)}
+            disabled={!isCompared && compareIdsFull}>
+            {isCompared ? "✓ Added to Compare" : "Compare"}
+          </Button>
         </div>
-
-        <Button
-          variant={isCompared ? "success" : "outline-primary"}
-          className="compare-button"
-          onClick={() => onToggleCompare(car.id)}
-          disabled={!isCompared && compareIdsFull}>
-          {isCompared ? "✓ Added to Compare" : "Compare"}
-        </Button>
       </Card.Body>
     </Card>
   );

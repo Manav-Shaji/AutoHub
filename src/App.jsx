@@ -1,5 +1,5 @@
 import { useSelector, useDispatch } from "react-redux";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
 
 import Home from "./pages/Home";
@@ -10,6 +10,7 @@ import Auth from "./pages/Auth";
 import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
 import Footer from "./components/Footer";
+import AppNavbar from "./components/Navbar.jsx";
 import Protect from "./utils/Protect";
 import Unauthorized from "./pages/Unauthorized";
 
@@ -19,12 +20,23 @@ import DealerDashboard from "./Admin/DealerDashboard.jsx";
 import ManageAccounts from "./Admin/ManageAccounts.jsx";
 import ManageCars from "./Admin/ManageCars.jsx";
 import GarageDashboard from "./User/GarageDashboard.jsx";
+import MyEnquiries from "./User/MyEnquiries.jsx";
 import {
   carCompareCleared,
   carCompareRemoved,
   carCompareToggled,
   carFavoriteToggled,
 } from "./redux/userSlice.js";
+
+function PublicLayout() {
+  return (
+    <div className="autohub-public-layout">
+      <AppNavbar />
+      <div className="autohub-public-content"><Outlet /></div>
+      <Footer />
+    </div>
+  );
+}
 
 function App() {
   const dispatch = useDispatch();
@@ -68,6 +80,7 @@ function App() {
     <BrowserRouter>
       <ToastContainer position="top-right" autoClose={2000} />
       <Routes>
+        <Route element={<PublicLayout />}>
         <Route
           path="/"
           element={
@@ -122,10 +135,14 @@ function App() {
         <Route path="/register" element={<Auth />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/unauthorized" element={<Unauthorized />} />
+        <Route path="*" element={<NotFound />} />
+        </Route>
         <Route element={<Protect allowedRoles={["user", "seller", "admin"]} />}>
           <Route element={<GarageLayout />}>
             <Route path="/garage" element={<Navigate to="/garage/dashboard" replace />} />
             <Route path="/garage/dashboard" element={<GarageDashboard />} />
+            <Route path="/garage/enquiries" element={<MyEnquiries />} />
+            <Route path="/garage/profile" element={<Profile />} />
           </Route>
         </Route>
         <Route element={<Protect allowedRoles={["admin", "seller"]} />}>
@@ -134,6 +151,8 @@ function App() {
               path="/dashboard"
               element={<DealerDashboard cars={cars} />}
             />
+            <Route path="/dashboard/my-requests" element={<MyEnquiries />} />
+            <Route path="/dashboard/profile" element={<Profile />} />
             <Route
               path="/cars/manage"
               element={<ManageCars cars={cars} />}
@@ -149,9 +168,7 @@ function App() {
             </Route>
           </Route>
         </Route>
-        <Route path="*" element={<NotFound />} />
       </Routes>
-      <Footer />
     </BrowserRouter>
   );
 }
