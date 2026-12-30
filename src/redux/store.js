@@ -84,21 +84,30 @@ const store = configureStore({
 });
 let currentTheme = store.getState().theme.mode;
 document.documentElement.dataset.theme = currentTheme;
-// Save the current Redux state after each dispatched action.
+// Save only the data that changed after an action.
+let previousState = null;
+
 store.subscribe(() => {
   const state = store.getState();
   const { mode } = state.theme;
   const { accounts, currentUser, favoritesByUser, compareByUser } = state.user;
 
-  localStorage.setItem("autohub-theme", mode);
-  localStorage.setItem(CARS_STORAGE_KEY, JSON.stringify(state.cars));
-  localStorage.setItem(ENQUIRIES_STORAGE_KEY, JSON.stringify(state.enquiries));
-  localStorage.setItem(USER_STORAGE_KEY, JSON.stringify({ accounts, favoritesByUser, compareByUser }));
-  if (currentUser) {
-    localStorage.setItem(SESSION_STORAGE_KEY, currentUser.email);
-  } else {
-    localStorage.removeItem(SESSION_STORAGE_KEY);
+  if (state.theme !== previousState?.theme) {
+    localStorage.setItem("autohub-theme", mode);
   }
+  if (state.cars !== previousState?.cars) {
+    localStorage.setItem(CARS_STORAGE_KEY, JSON.stringify(state.cars));
+  }
+  if (state.enquiries !== previousState?.enquiries) {
+    localStorage.setItem(ENQUIRIES_STORAGE_KEY, JSON.stringify(state.enquiries));
+    localStorage.setItem(USER_STORAGE_KEY, JSON.stringify({ accounts, favoritesByUser, compareByUser }));
+    if (currentUser) {
+      localStorage.setItem(SESSION_STORAGE_KEY, currentUser.email);
+    } else {
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+    }
+  }
+  previousState = state;
 
   if (mode !== currentTheme) {
     currentTheme = mode;

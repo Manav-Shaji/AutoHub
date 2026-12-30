@@ -7,6 +7,9 @@ import {
   USER_ROLES,
 } from "../redux/userSlice.js";
 
+
+const EMPTY_LIST = [];
+
 const STATUS_COLORS = {
   Active: "success",
   Inactive: "secondary",
@@ -14,7 +17,7 @@ const STATUS_COLORS = {
 
 function ManageAccounts() {
   const dispatch = useDispatch();
-  const accounts = useSelector((state) => state.user.accounts || []);
+  const accounts = useSelector((state) => state.user.accounts || EMPTY_LIST);
 
   const handleRoleChange = (email, role) => {
     dispatch(changeUserRole({ email, role }));

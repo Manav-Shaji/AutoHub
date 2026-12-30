@@ -1282,7 +1282,7 @@ a {
   .auto-auth-shell.is-registering .auto-auth-submit,.auto-auth-shell.is-registering .auto-auth-error { grid-column: 1/-1; }
 }
 .auto-premium-home .marketplace-hero {
-  background-image: linear-gradient(90deg,rgba(11,21,37,.95) 0%,rgba(11,21,37,.78) 49%,rgba(11,21,37,.12) 100%),url("./assets/automotive-hero.jpg");
+  background-image: linear-gradient(90deg,rgba(11,21,37,.95) 0%,rgba(11,21,37,.78) 49%,rgba(11,21,37,.12) 100%),url("./assets/automotive-hero.webp");
   background-size: cover;
   background-position: 58% 54%;
   border-radius: 19px;
@@ -1679,4 +1679,12 @@ a {
   .auto-showroom-details .detail-highlight-grid dt svg,.auto-showroom-details .detail-spec-grid dt svg { width: 14px; }
   .auto-dashboard-table .table td,.auto-dashboard-table .table thead th { padding: 9px 10px; }
   .dashboard-content .auto-metric-card .card-body { padding: 13px; }
+}
+
+/* Feedback while a page is being downloaded. */
+.route-loading {
+  display: grid;
+  min-height: 45vh;
+  place-items: center;
+  color: inherit;
 }

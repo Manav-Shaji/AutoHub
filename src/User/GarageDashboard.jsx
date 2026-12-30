@@ -4,6 +4,9 @@ import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { getMyEnquiries, isOpenEnquiry } from "../redux/enquiriesSlice.js";
 
+
+const EMPTY_LIST = [];
+
 function GarageDashboard() {
   const currentUser = useSelector((state) => state.user.currentUser);
   const userKey = currentUser?.email || "guest";
@@ -11,10 +14,10 @@ function GarageDashboard() {
   const myEnquiries = getMyEnquiries(enquiries, currentUser);
   const openEnquiries = myEnquiries.filter(isOpenEnquiry);
   const favourites = useSelector(
-    (state) => state.user.favoritesByUser?.[userKey] || [],
+    (state) => state.user.favoritesByUser?.[userKey] || EMPTY_LIST,
   );
   const compareIds = useSelector(
-    (state) => state.user.compareByUser?.[userKey] || [],
+    (state) => state.user.compareByUser?.[userKey] || EMPTY_LIST,
   );
 
   return (

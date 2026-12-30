@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, CarFront, Eye, EyeOff, Gauge, Heart, LockKeyhole, Mail, UserRound } from "lucide-react";
-import vehiclePhoto from "../assets/automotive-hero.jpg";
+import vehiclePhoto from "../assets/automotive-hero.webp";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { DEMO_ADMIN_EMAIL, userLoggedIn, userRegistered } from "../redux/userSlice.js";
@@ -119,7 +119,7 @@ function Auth() {
     <main className="container auto-auth-page">
       <div className={isRegistering ? "auto-auth-shell is-registering" : "auto-auth-shell"}>
         <aside className="auto-auth-visual" aria-label="Explore AutoHub">
-          <img src={vehiclePhoto} alt="A vehicle photographed on the road" />
+          <img src={vehiclePhoto} alt="A vehicle photographed on the road" decoding="async" />
           <div className="auto-auth-visual-overlay" />
           <div className="auto-auth-story">
             <span className="auto-auth-badge"><CarFront size={18} aria-hidden="true" /> AUTOHUB / GARAGE</span>

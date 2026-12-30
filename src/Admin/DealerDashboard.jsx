@@ -9,6 +9,9 @@ import {
   isOpenEnquiry,
 } from "../redux/enquiriesSlice.js";
 
+
+const EMPTY_LIST = [];
+
 const ROLE_CARDS = [
   { role: "user", label: "Buyers", icon: UsersRound, description: "Registered car shoppers" },
   { role: "seller", label: "Dealers", icon: Store, description: "Car listing partners" },
@@ -46,7 +49,7 @@ function DealerDashboard({ cars = [] }) {
     dispatch(enquiryStatusChanged({ id, status, user: currentUser }));
     toast.success("Enquiry status updated.");
   };
-  const accounts = useSelector((state) => state.user.accounts || []);
+  const accounts = useSelector((state) => state.user.accounts || EMPTY_LIST);
   const isAdmin = currentUser?.role === "admin";
   const visibleCars = isAdmin
     ? cars

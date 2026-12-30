@@ -26,6 +26,7 @@ export function CarImage({ car, className }) {
       className={className}
       loading="lazy"
       onError={() => setFailedImage(car.image)}
+      decoding="async"
     />
   );
 }
