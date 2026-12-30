@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button, Container, Form, Table } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
+import { Link, useNavigate } from "react-router-dom";
 import { carAdded, carDeleted, carUpdated } from "../redux/carsSlice.js";
 import { CarImage } from "../components/CarCard.jsx";
 
@@ -21,6 +22,7 @@ const fields = [
 
 function Admin({ cars, editingId }) {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const currentUser = useSelector((state) => state.user.currentUser);
   // Administrators see all listings; sellers can only manage their own.
   const isAdmin = currentUser?.role === "admin";
@@ -61,6 +63,7 @@ function Admin({ cars, editingId }) {
     }
     setEditingCar(null);
     event.currentTarget.reset();
+    if (editingId) navigate("/cars/manage");
   };
 
   const handleDelete = (car) => {
@@ -71,6 +74,16 @@ function Admin({ cars, editingId }) {
       if (editingCar?.id === car.id) setEditingCar(null);
     }
   };
+
+  if (editingId && !visibleCars.some((car) => String(car.id) === String(editingId))) {
+    return (
+      <Container className="py-4">
+        <h1>Car unavailable</h1>
+        <p>You can only edit listings you manage.</p>
+        <Link to="/cars/manage">Back to car management</Link>
+      </Container>
+    );
+  }
 
   return (
     <>
@@ -105,7 +118,7 @@ function Admin({ cars, editingId }) {
             <div className="d-flex gap-2 mt-3">
               <Button type="submit">{editingCar ? "Save changes" : "Add car"}</Button>
               {editingCar && (
-                <Button variant="outline-secondary" type="button" onClick={() => setEditingCar(null)}>
+                <Button variant="outline-secondary" type="button" onClick={() => editingId ? navigate("/cars/manage") : setEditingCar(null)}>
                   Cancel
                 </Button>
               )}

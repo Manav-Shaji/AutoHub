@@ -100,6 +100,8 @@ store.subscribe(() => {
   }
   if (state.enquiries !== previousState?.enquiries) {
     localStorage.setItem(ENQUIRIES_STORAGE_KEY, JSON.stringify(state.enquiries));
+  }
+  if (state.user !== previousState?.user) {
     localStorage.setItem(USER_STORAGE_KEY, JSON.stringify({ accounts, favoritesByUser, compareByUser }));
     if (currentUser) {
       localStorage.setItem(SESSION_STORAGE_KEY, currentUser.email);
